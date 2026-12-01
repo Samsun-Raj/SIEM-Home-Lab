@@ -1,0 +1,10 @@
+# Purpose: Correlation search that flags a brute-force pattern -
+#          an account with more than 5 failed logons in the search window.
+# Used in: Saved alert "Possible Brute Force - Multiple Failed Logons"
+#          Schedule: cron */5 * * * * (every 5 minutes)
+#          Trigger:  Number of Results > 0, fires once per run
+#          Action:   Add to Triggered Alerts (severity: Medium)
+
+index=main EventCode=4625
+| stats count by Account_Name, host
+| where count > 5

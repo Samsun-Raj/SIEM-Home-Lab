@@ -1,0 +1,6 @@
+# Purpose: Sortable, drill-down detail table of recent failed logon events
+# Used in: "Recent Failed Logon Events" dashboard panel (table)
+
+index=main EventCode=4625
+| table _time, Account_Name, host, Failure_Reason
+| sort -_time

@@ -1,0 +1,5 @@
+# Purpose: Raw search for all failed Windows logon events (brute-force evidence)
+# Source:  Windows Security log, forwarded via Splunk Universal Forwarder
+# Usage:   Ad-hoc investigation / drill-down
+
+index=main EventCode=4625

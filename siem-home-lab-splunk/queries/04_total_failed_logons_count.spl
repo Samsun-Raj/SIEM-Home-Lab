@@ -1,0 +1,5 @@
+# Purpose: Single total count of failed logons in the search window
+# Used in: "Total Failed Logons (24h)" dashboard panel (single value)
+
+index=main EventCode=4625
+| stats count

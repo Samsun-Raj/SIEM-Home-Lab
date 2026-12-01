@@ -1,0 +1,5 @@
+# Purpose: Time-series view of failed logon volume
+# Used in: "Failed Logons Over Time" dashboard panel (line chart)
+
+index=main EventCode=4625
+| timechart span=1m count as failed_logons

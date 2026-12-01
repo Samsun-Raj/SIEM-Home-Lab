@@ -1,0 +1,6 @@
+# Purpose: Rank targeted accounts by failed logon volume
+# Used in: "Top Accounts by Failed Logons" dashboard panel (bar chart)
+
+index=main EventCode=4625
+| stats count by Account_Name
+| sort -count
